@@ -110,7 +110,7 @@
 
   <section id="verdict" class="page hidden">
     <p class="kicker" id="vKicker"></p>
-    <h1 id="vTitle" style="font-size:30px;text-wrap:balance"></h1>
+    <h1 id="vTitle" style="font-size:30px"></h1>
     <div class="pins" id="vPins"></div>
     <div id="vOpts"></div>
   </section>
@@ -237,7 +237,7 @@ function putBack(){ if (!S || S.done) return; clearInterval(tick); stopShower();
 function toVerdict(){
   S.done = true; page('verdict');
   $('vKicker').textContent = S.caught ? '見つかってしまった' : 'スマホを戻した。残り ' + fmt(S.left);
-  $('vTitle').textContent = S.caught ? 'とっさに、あなたは言った。' : 'ユウタがお風呂から出てきた。あなたの結論は？';
+  $('vTitle').innerHTML = S.caught ? 'とっさに、<br>あなたは言った。' : 'ユウタがお風呂から<br>出てきた。<br>あなたの結論は？';
   $('vPins').innerHTML = S.pins.length ? '<b>集めた証拠 ' + S.pins.length + ' 件</b><br>' + S.pins.map(id => '・' + esc(byId(id).label)).join('<br>') : '証拠は1つも集めていない。勘だけが頼りだ。';
   $('vOpts').innerHTML = Object.keys(VERDICTS).map(k => '<button class="opt" data-v="' + k + '">' + VERDICTS[k][0] + '<small>' + VERDICTS[k][1] + '</small></button>').join('');
   for (const b of $('vOpts').querySelectorAll('button')) b.onclick = () => finish(b.dataset.v);
