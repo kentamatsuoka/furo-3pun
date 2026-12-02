@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>風呂あがりまで、あと3分 — 夫のスマホ、見る？</title>
+<meta name="description" content="夫がお風呂に入っている3分間だけスマホを調べて、真相を当てる無料の推理ゲーム。真相は毎回変わります。">
+<meta name="theme-color" content="#0b1016">
+<meta property="og:type" content="website">
+<meta property="og:title" content="風呂あがりまで、あと3分">
+<meta property="og:description" content="夫のスマホを調べられるのは3分だけ。浮気？サプライズ？それとも…。真相は毎回変わる無料の推理ゲーム。">
+<meta property="og:url" content="https://kentamatsuoka.github.io/furo-3pun/">
+<meta property="og:image" content="https://kentamatsuoka.github.io/furo-3pun/ogp.png">
+<link rel="canonical" href="https://kentamatsuoka.github.io/furo-3pun/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1016'/%3E%3Crect x='20' y='8' width='24' height='48' rx='6' fill='%23e9f3ff'/%3E%3Ccircle cx='32' cy='30' r='7' fill='%23ff5b6e'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0b1016; --glow:#9fd0ff; --ink:#111827; --sub:#6b7280; --line:#e5e7eb; --pin:#ff5b6e; --me:#8de58a; --them:#fff; --screen:#f2f4f7; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:#e8eef6; overscroll-behavior:none;
+    font-family:-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif; }
+  body { display:flex; align-items:center; justify-content:center; background:radial-gradient(60% 50% at 50% 55%, #17283a 0%, #0b1016 70%); }
+  button { font:inherit; cursor:pointer; border:0; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+  button:focus-visible { outline:3px solid var(--pin); outline-offset:2px; }
+  .hidden { display:none !important; }
+  #wrap { width:min(100vw,430px); height:min(100dvh,880px); display:flex; flex-direction:column; position:relative; }
+
+  /* 導入・判定・結果 */
+  .page { flex:1; overflow:auto; padding:28px 24px 30px; display:flex; flex-direction:column; }
+  .kicker { font-size:13px; letter-spacing:.3em; color:var(--glow); margin:0 0 10px; }
+  h1 { font-family:"Yu Mincho","Hiragino Mincho ProN",serif; font-size:clamp(34px,10vw,46px); line-height:1.25; margin:0 0 18px; letter-spacing:.04em; }
+  h1 em { font-style:normal; color:var(--pin); }
+  .story { font-size:16px; line-height:2; color:#c9d5e3; margin:0 0 18px; }
+  .memo { align-self:flex-start; background:#fff7c7; color:#3b3410; padding:12px 16px 14px; transform:rotate(-2deg); font-size:14px; line-height:1.7; box-shadow:0 6px 18px rgba(0,0,0,.45); margin:4px 0 24px 6px; font-family:"Yu Mincho",serif; }
+  .memo small { display:block; font-size:11px; color:#8a7c33; letter-spacing:.2em; }
+  .cta { margin-top:auto; padding:17px; border-radius:16px; font-size:18px; font-weight:700; letter-spacing:.12em; background:#e9f3ff; color:#0b1016; box-shadow:0 0 34px rgba(159,208,255,.45); }
+  .cta:active { transform:scale(.98); }
+  .ghost { margin-top:10px; padding:14px; border-radius:16px; background:transparent; color:#e8eef6; border:1.5px solid #3a4a5c; font-size:15px; letter-spacing:.08em; }
+  .fine { font-size:11px; color:#75869a; text-align:center; margin:14px 0 0; line-height:1.7; }
+  .opt { display:block; width:100%; text-align:left; padding:16px 18px; border-radius:16px; background:#162231; color:#e8eef6; border:1.5px solid #2c3d50; font-size:17px; font-weight:700; margin-bottom:10px; }
+  .opt small { display:block; font-weight:400; font-size:12px; color:#8fa2b8; margin-top:4px; }
+  .opt:active { background:#1e3046; }
+  .pins { font-size:13px; color:#9fb2c8; line-height:1.8; margin:6px 0 18px; padding:12px 14px; background:#101a26; border-radius:12px; }
+  .pins b { color:var(--pin); }
+  #card { width:100%; height:auto; border-radius:22px; box-shadow:0 14px 44px rgba(0,0,0,.6); margin-bottom:14px; }
+  .epi { font-family:"Yu Mincho","Hiragino Mincho ProN",serif; font-size:16px; line-height:2; color:#dbe6f2; margin:0 0 16px; }
+
+  /* スマホ */
+  #hud { display:flex; align-items:center; gap:10px; padding:10px 14px; font-size:13px; color:#c9d5e3; }
+  #hud .bar { flex:1; height:6px; background:#22303f; border-radius:9px; overflow:hidden; }
+  #hud .bar i { display:block; height:100%; width:100%; background:var(--glow); transition:width .3s linear; }
+  #hud.warn { color:var(--pin); } #hud.warn .bar i { background:var(--pin); }
+  #backBtn { padding:8px 12px; border-radius:10px; background:#e9f3ff; color:#0b1016; font-size:13px; font-weight:700; }
+  #phone { flex:1; margin:0 10px 10px; border-radius:34px; background:#000; padding:8px; box-shadow:0 0 60px rgba(159,208,255,.28); min-height:0; display:flex; }
+  #phone.shake { animation:shake .4s; }
+  @keyframes shake { 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+  @media (prefers-reduced-motion:reduce){ #phone.shake{ animation:none } }
+  #screen { flex:1; border-radius:27px; overflow:hidden; background:var(--screen); color:var(--ink); display:flex; flex-direction:column; min-height:0; position:relative; }
+  .status { display:flex; justify-content:space-between; padding:9px 20px 4px; font-size:12px; font-weight:700; }
+  .lock { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; background:linear-gradient(160deg,#2b4a6f,#12233a 60%,#0d1826); }
+  .lock .clock { font-size:64px; font-weight:200; letter-spacing:.02em; }
+  .lock p { margin:4px 0 16px; font-size:13px; opacity:.85; min-height:1.4em; text-align:center; padding:0 20px; }
+  .dots { display:flex; gap:14px; margin-bottom:20px; } .dots i { width:13px; height:13px; border-radius:50%; border:1.5px solid #fff; } .dots i.on { background:#fff; }
+  .pad { display:grid; grid-template-columns:repeat(3,68px); gap:12px 20px; }
+  .pad button { width:68px; height:68px; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:26px; }
+  .pad button:active { background:rgba(255,255,255,.4); }
+  .home { flex:1; background:linear-gradient(160deg,#cfe4ff,#f6e9ff); padding:22px 18px; }
+  .tip { font-size:12px; color:#3d4a5c; background:rgba(255,255,255,.7); padding:9px 12px; border-radius:12px; margin-bottom:22px; line-height:1.6; }
+  .apps { display:grid; grid-template-columns:repeat(3,1fr); gap:22px 10px; }
+  .app { background:none; display:flex; flex-direction:column; align-items:center; gap:7px; font-size:12px; color:#1f2937; position:relative; }
+  .app span { width:62px; height:62px; border-radius:17px; display:grid; place-items:center; font-size:30px; box-shadow:0 4px 10px rgba(0,0,0,.18); }
+  .app b { position:absolute; top:-5px; right:calc(50% - 38px); background:#ff3b30; color:#fff; font-size:11px; min-width:19px; height:19px; border-radius:10px; display:grid; place-items:center; padding:0 5px; }
+  .bar2 { display:flex; align-items:center; gap:8px; padding:8px 12px 10px; background:#fff; border-bottom:1px solid var(--line); font-weight:700; font-size:16px; }
+  .bar2 button { background:none; color:#2563eb; font-size:15px; padding:6px 6px 6px 0; }
+  .body { flex:1; overflow:auto; background:var(--screen); -webkit-overflow-scrolling:touch; }
+  .row { display:flex; gap:12px; align-items:center; width:100%; text-align:left; padding:13px 16px; background:#fff; border-bottom:1px solid var(--line); color:var(--ink); position:relative; font-size:14px; line-height:1.5; }
+  .row .av { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-size:20px; flex:none; }
+  .row small { display:block; color:var(--sub); font-size:12px; }
+  .row .amt { margin-left:auto; font-weight:700; white-space:nowrap; }
+  .pinned { background:#fff0f2 !important; box-shadow:inset 4px 0 0 var(--pin); }
+  .pinned::after { content:"📌"; position:absolute; right:8px; top:6px; font-size:14px; }
+  .chat { padding:14px 12px 20px; background:#8fb3d9; min-height:100%; display:flex; flex-direction:column; gap:8px; }
+  .bub { max-width:78%; padding:9px 13px; border-radius:17px; font-size:14px; line-height:1.55; color:var(--ink); background:var(--them); align-self:flex-start; text-align:left; position:relative; }
+  .bub.me { background:var(--me); align-self:flex-end; }
+  .bub.pinned { background:#ffd9de !important; box-shadow:0 0 0 2px var(--pin); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px; }
+  .ph { border-radius:12px; overflow:hidden; background:#fff; color:var(--ink); text-align:left; position:relative; padding:0; }
+  .ph .img { height:104px; display:grid; place-items:center; font-size:46px; }
+  .ph p { margin:0; padding:7px 9px 9px; font-size:12px; line-height:1.45; } .ph small { color:var(--sub); display:block; font-size:11px; }
+  .toast { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:rgba(17,24,39,.92); color:#fff; font-size:12px; padding:8px 14px; border-radius:20px; white-space:nowrap; pointer-events:none; }
+  #caught { position:absolute; inset:0; background:rgba(5,8,12,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px; z-index:5; }
+  #caught p { font-family:"Yu Mincho",serif; font-size:30px; line-height:1.6; margin:0 0 26px; color:#f4f7fb; text-shadow:0 0 24px rgba(160,200,255,.35); }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <section id="intro" class="page">
+    <p class="kicker">3分間の推理ゲーム</p>
+    <h1>風呂あがりまで、<br>あと<em>3分</em>。</h1>
+    <p class="story">夫のユウタがお風呂に入った。<br>テーブルには、置きっぱなしのスマホ。<br>最近、金曜の帰りが遅い。</p>
+    <div class="memo"><small>冷蔵庫のメモ</small>結婚記念日 <b id="memoDate"></b><br>ケーキ予約すること！</div>
+    <button class="cta" id="startBtn">スマホを手に取る</button>
+    <p class="fine">これはフィクションです。真相は遊ぶたびに変わります。<br>音が出ます(シャワーの音)。記録は送信されません。</p>
+  </section>
+
+  <section id="play" class="hidden" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div id="hud"><span id="hudText">🚿 あと 3:00</span><div class="bar"><i id="hudBar"></i></div><button id="backBtn">スマホを戻す</button></div>
+    <div id="phone"><div id="screen"></div></div>
+  </section>
+
+  <section id="verdict" class="page hidden">
+    <p class="kicker" id="vKicker"></p>
+    <h1 id="vTitle" style="font-size:30px;text-wrap:balance"></h1>
+    <div class="pins" id="vPins"></div>
+    <div id="vOpts"></div>
+  </section>
+
+  <section id="result" class="page hidden">
+    <canvas id="card" width="840" height="1050"></canvas>
+    <p class="epi" id="epi"></p>
+    <button class="cta" id="shareBtn" style="margin-top:0">Xでシェア</button>
+    <button class="ghost" id="saveBtn">画像を保存</button>
+    <button class="ghost" id="againBtn">もう一度(真相は変わります)</button>
+  </section>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const TOTAL = 180, MAX_PINS = 5;
+const DATES = [['1122','11/22'],['0314','3/14'],['0707','7/7'],['1224','12/24'],['0903','9/3']];
+const VERDICTS = { affair: ['浮気してる', '金曜の相手は、女の人だ。'], surprise: ['サプライズの準備', '私のために、何か隠してる。'], oshi: ['隠れて推し活', '相手は…画面の向こうの人だ。'] };
+
+/* ---------- 3つの真相。key:true が決定的な証拠 ---------- */
+const m = (me, t, key) => ({ me, t, key: !!key });
+const COMMON = {
+  pay: [['3日前','コンビニ',680], ['先週','居酒屋 とり吉',3200], ['先週','フラワーショップ フルール',4800]],
+  web: ['女性 プレゼント 30代 人気', '肩こり ストレッチ 寝る前', '金曜 天気'],
+  photos: [['🍜','#ffe3c2','昼のラーメン','3日前'], ['🐈','#e2f0d9','近所のねこ','先週'], ['🌇','#ffd9c7','会社の窓から','先週']],
+  mom: [m(0,'年末は帰ってくるの？'), m(1,'たぶん30日から'), m(0,'お嫁さんによろしくね')],
+};
+const SC = {
+  affair: {
+    threads: [
+      ['さとう(経理)','💼','#fde2e4',[m(0,'金曜たのしみ♡ 奥さん大丈夫？',1), m(1,'残業って言ってある。いつものホテルのラウンジで',1), m(0,'この前の写真、消しといてね',1), m(1,'もう消した')]],
+      ['アヤ(妻の妹)','🌼','#fff3bf',[m(0,'お姉ちゃんの誕生日なにあげるの？'), m(1,'まだ考え中…'), m(0,'ちゃんと考えなよ〜')]],
+      ['ケンジ(同僚)','🍺','#d7e9ff',[m(0,'金曜また「残業」か？'), m(1,'アリバイ頼む',1), m(0,'ビール1杯な。そのうちバレるぞ',1)]],
+    ],
+    photos: [['🍷','#3b2a4a','夜景の見える店。グラスは2つ','先週の金曜',1], ['🗑️','#e5e7eb','「最近削除した項目」3件','きのう',1]],
+    cal: [['今週 金曜 19:00','打ち合わせ(M)',1], ['来週','結婚記念日',0], ['今週 水曜 18:30','歯医者',0]],
+    pay: [['先週の金曜','ホテル グランベイ ラウンジ',28000,1]],
+    web: [['トーク 非表示 やり方',1], ['浮気 バレる きっかけ',1], ['ホテル ラウンジ 予約 金曜',1]],
+  },
+  surprise: {
+    threads: [
+      ['アヤ(妻の妹)','🌼','#fff3bf',[m(0,'お姉ちゃんの指輪のサイズ、9号だったよ！',1), m(1,'助かる！絶対バレないように…'), m(0,'金曜19時、お姉ちゃんをお店に連れてくね',1), m(1,'ありがとう。泣かせる自信ある',1)]],
+      ['さとう(経理)','💼','#fde2e4',[m(0,'経費精算の締め切り、金曜です'), m(1,'承知しました'), m(0,'領収書の原本もお願いします')]],
+      ['ケンジ(同僚)','🍺','#d7e9ff',[m(0,'金曜の店、個室おさえたぞ',1), m(1,'助かる！嫁さんにはバレてないよな？'), m(0,'うちの嫁経由で漏れないようにしとく')]],
+    ],
+    photos: [['💍','#fff0d6','ショーケースの指輪','先週',1], ['📝','#f1f5f9','手紙の下書き「10年間ありがとう」','きのう',1]],
+    cal: [['今週 金曜 19:00','打ち合わせ(ディナー)',1], ['来週','結婚記念日 🎉10周年',0], ['今週 水曜 18:30','歯医者',0]],
+    pay: [['先週','ジュエリー ミナト',128000,1], ['おととい','レストラン 予約金',10000,1]],
+    web: [['結婚10周年 サプライズ',1], ['指輪 サイズ こっそり 測り方',1], ['手紙 書き方 妻 感謝',1]],
+  },
+  oshi: {
+    threads: [
+      ['ケンジ(同僚)','🍺','#d7e9ff',[m(0,'金曜のライブ、物販は15時から並ぶぞ',1), m(1,'有休とった。嫁さんには残業って言ってある',1), m(0,'ペンライトは紫な',1), m(1,'法被も持っていく')]],
+      ['さとう(経理)','💼','#fde2e4',[m(0,'経費精算の締め切り、金曜です'), m(1,'承知しました'), m(0,'金曜お休みですよね？木曜までにお願いします')]],
+      ['アヤ(妻の妹)','🌼','#fff3bf',[m(0,'お姉ちゃんの誕生日なにあげるの？'), m(1,'まだ考え中…'), m(0,'ちゃんと考えなよ〜')]],
+    ],
+    photos: [['🎤','#2b1d4f','ライブ会場のステージ','先月',1], ['💜','#eadcff','棚いっぱいのアクリルスタンド','先週',1]],
+    cal: [['今週 金曜 19:00','打ち合わせ(現場)',1], ['来月 1日','ファンクラブ更新日',1], ['来週','結婚記念日',0]],
+    pay: [['先週','チケットぴよ(星乃るる)',9800,1], ['先月','ファンクラブ年会費',5500,1], ['おととい','配信ギフト',10000,1]],
+    web: [['星乃るる ライブ セトリ',1], ['ペンライト 電池 長持ち',1], ['推し活 妻 内緒 罪悪感',1]],
+  },
+};
+const EPI = {
+  affair: { affair:'ユウタは観念した。金曜の「打ち合わせ」の相手は、経理のさとうさんだった。', surprise:'金曜、あなたはおしゃれをして待った。ユウタは、帰ってこなかった。', oshi:'「推し…？ まあ、そんな感じ」ユウタはほっとした顔で笑った。金曜も「残業」だった。' },
+  surprise: { affair:'ユウタは泣きそうな顔で、小さな箱を出した。「金曜に渡すつもりだったのに…」', surprise:'「…知らないふり、しててくれる？」金曜、あなたは人生でいちばん上手に驚いた。', oshi:'「推し？ 僕の推しは君だけど」金曜、個室で指輪が出てきて、あなたは普通に泣いた。' },
+  oshi: { affair:'「ちがう！ 相手は画面の向こうだから！」冤罪である。たぶん。', surprise:'金曜、あなたはおしゃれをして待った。ユウタは紫の法被で帰ってきた。', oshi:'ユウタは正座した。「星乃るるちゃんのライブです…」ペンライトは、紫だった。' },
+};
+
+/* ---------- 状態 ---------- */
+let S = null, tick = null, ac = null, shower = null, presetDate = null;
+function build(forced){
+  const last = sessionStorage.getItem('furo_last');
+  const truth = forced || pick(Object.keys(SC).filter(k => k !== last)); sessionStorage.setItem('furo_last', truth);
+  const sc = SC[truth], date = presetDate || pick(DATES), item = (app, i, o) => ({ id: app + i, app, ...o });
+  const order = ['母', 'ケンジ(同僚)', 'アヤ(妻の妹)', 'さとう(経理)']; // 並び順で真相がばれないよう固定する
+  const threads = sc.threads.concat([['母','👵','#e9e4ff',COMMON.mom]]).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map((t, ti) => ({ name:t[0], av:t[1], bg:t[2], msgs:t[3].map((x, i) => item('talk' + ti + '_', i, { ...x, label: t[0] + '「' + x.t + '」' })) }));
+  const photos = sc.photos.concat(COMMON.photos).map((p, i) => item('photo', i, { e:p[0], bg:p[1], cap:p[2], when:p[3], key:!!p[4], label:'写真: ' + p[2] }));
+  const cal = sc.cal.map((c, i) => item('cal', i, { d:c[0], t:c[1].startsWith('結婚記念日') ? c[1] + '(' + date[1] + ')' : c[1], key:!!c[2], label:'予定: ' + c[0] + ' ' + c[1] }));
+  const pay = sc.pay.concat(COMMON.pay.map(p => [p[0], p[1], p[2], 0])).map((p, i) => item('pay', i, { d:p[0], shop:p[1], amt:p[2], key:!!p[3], label:'支払い: ' + p[1] + ' ¥' + p[2].toLocaleString() }));
+  const web = sc.web.concat(COMMON.web.map(q => [q, 0])).map((q, i) => item('web', i, { q:q[0], key:!!q[1], label:'検索: ' + q[0] }));
+  // 決定的な証拠がいつも先頭に並ばないよう、アプリ内の並びを毎回まぜる
+  [photos, cal, pay, web].forEach(a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } });
+  const all = [].concat(...threads.map(t => t.msgs), photos, cal, pay, web);
+  return { truth, code: date[0], dateLabel: date[1], threads, photos, cal, pay, web, all, keysTotal: all.filter(x => x.key).length,
+    pins: [], left: TOTAL, input: '', wrong: 0, view: 'lock', thread: 0, caught: false, done: false };
+}
+const byId = id => S.all.find(x => x.id === id);
+
+/* ---------- 音 ---------- */
+function startShower(){
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const n = ac.sampleRate*2, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); for (let i=0;i<n;i++) d[i] = Math.random()*2-1;
+    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .5;
+    const g = ac.createGain(); g.gain.value = .035; src.connect(f).connect(g).connect(ac.destination); src.start(); shower = { src, g };
+  } catch(e) { shower = null; }
+}
+function stopShower(){ if (shower && ac) { try { shower.g.gain.linearRampToValueAtTime(0, ac.currentTime + .6); shower.src.stop(ac.currentTime + .7); } catch(e){} } shower = null; }
+
+/* ---------- 画面切り替え ---------- */
+function page(id){ for (const s of ['intro','play','verdict','result']) $(s).classList.toggle('hidden', s !== id); }
+function fmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function hud(){
+  const warn = S.left <= 20;
+  $('hudText').textContent = (warn ? '🚪 水の音が止まった… ' : '🚿 あと ') + fmt(S.left);
+  $('hudBar').style.width = (100*S.left/TOTAL) + '%'; $('hud').classList.toggle('warn', warn);
+}
+function start(forced){
+  S = build(forced); page('play'); startShower(); render(); hud();
+  clearInterval(tick); let prev = performance.now();
+  tick = setInterval(() => { const now = performance.now(); S.left -= (now - prev)/1000; prev = now;
+    if (S.left <= 20 && shower) { stopShower(); $('phone').classList.add('shake'); }
+    if (S.left <= 0) { S.left = 0; hud(); return caught(); } hud(); }, 250);
+}
+function caught(){
+  clearInterval(tick); stopShower(); S.caught = true;
+  const o = document.createElement('div'); o.id = 'caught'; o.innerHTML = '<p>「…なに、<br>してるの？」</p><button class="cta" style="margin:0;padding:15px 26px">言い訳を考える</button>';
+  $('screen').appendChild(o); o.querySelector('button').onclick = toVerdict;
+}
+function putBack(){ if (!S || S.done) return; clearInterval(tick); stopShower(); toVerdict(); }
+function toVerdict(){
+  S.done = true; page('verdict');
+  $('vKicker').textContent = S.caught ? '見つかってしまった' : 'スマホを戻した。残り ' + fmt(S.left);
+  $('vTitle').textContent = S.caught ? 'とっさに、あなたは言った。' : 'ユウタがお風呂から出てきた。あなたの結論は？';
+  $('vPins').innerHTML = S.pins.length ? '<b>集めた証拠 ' + S.pins.length + ' 件</b><br>' + S.pins.map(id => '・' + esc(byId(id).label)).join('<br>') : '証拠は1つも集めていない。勘だけが頼りだ。';
+  $('vOpts').innerHTML = Object.keys(VERDICTS).map(k => '<button class="opt" data-v="' + k + '">' + VERDICTS[k][0] + '<small>' + VERDICTS[k][1] + '</small></button>').join('');
+  for (const b of $('vOpts').querySelectorAll('button')) b.onclick = () => finish(b.dataset.v);
+}
+
+/* ---------- スマホの中身 ---------- */
+function toast(t){ const old = $('screen').querySelector('.toast'); if (old) old.remove(); const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; $('screen').appendChild(e); setTimeout(() => e.remove(), 1400); }
+function togglePin(id){
+  const i = S.pins.indexOf(id);
+  if (i >= 0) S.pins.splice(i, 1); else if (S.pins.length >= MAX_PINS) return toast('証拠は' + MAX_PINS + 'つまで。どれかを外して'); else S.pins.push(id);
+  const el = $('screen').querySelector('[data-id="' + id + '"]'); if (el) el.classList.toggle('pinned', S.pins.includes(id));
+  toast('証拠 ' + S.pins.length + ' / ' + MAX_PINS);
+}
+const pc = id => S.pins.includes(id) ? ' pinned' : '';
+const statusBar = dark => '<div class="status"' + (dark ? ' style="color:#fff;position:absolute;left:0;right:0;top:0"' : ' style="background:#fff"') + '><span>21:47</span><span>📶 🔋 62%</span></div>';
+function render(){
+  const sc = $('screen'); let h = '';
+  if (S.view === 'lock') {
+    const msg = S.wrong >= 3 ? 'たしか記念日は ' + S.dateLabel + ' …' : S.wrong >= 1 ? 'ちがう。4桁… 大事な日とか？' : 'パスコードを入力';
+    h = statusBar(true) + '<div class="lock"><div class="clock">21:47</div><p>' + msg + '</p><div class="dots">' + [0,1,2,3].map(i => '<i class="' + (i < S.input.length ? 'on' : '') + '"></i>').join('') + '</div><div class="pad">' +
+      [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k => k === '' ? '<span></span>' : '<button data-k="' + k + '">' + k + '</button>').join('') + '</div></div>';
+  } else if (S.view === 'home') {
+    const apps = [['talk','💬','#3ccf6e','トーク',S.threads.length],['photo','🖼️','#ffd166','写真',0],['cal','📅','#ff6b6b','カレンダー',1],['pay','💴','#4dabf7','おさいふ',0],['web','🔎','#b197fc','検索履歴',0]];
+    h = statusBar() + '<div class="home"><div class="tip">あやしいものを<b>タップ</b>すると証拠になります(最大' + MAX_PINS + 'つ)。終わったら「スマホを戻す」。</div><div class="apps">' +
+      apps.map(a => '<button class="app" data-open="' + a[0] + '"><span style="background:' + a[2] + '">' + a[1] + '</span>' + a[3] + (a[4] ? '<b>' + a[4] + '</b>' : '') + '</button>').join('') + '</div></div>';
+  } else {
+    const head = (title, back) => statusBar() + '<div class="bar2"><button data-open="' + back + '">‹ 戻る</button>' + title + '</div>';
+    if (S.view === 'talk') h = head('トーク','home') + '<div class="body">' + S.threads.map((t, i) => '<button class="row" data-thread="' + i + '"><span class="av" style="background:' + t.bg + '">' + t.av + '</span><span><b>' + esc(t.name) + '</b><small>' + esc(t.msgs[t.msgs.length-1].t) + '</small></span></button>').join('') + '</div>';
+    if (S.view === 'thread') { const t = S.threads[S.thread]; h = head(esc(t.name),'talk') + '<div class="body"><div class="chat">' + t.msgs.map(x => '<button class="bub' + (x.me ? ' me' : '') + pc(x.id) + '" data-id="' + x.id + '">' + esc(x.t) + '</button>').join('') + '</div></div>'; }
+    if (S.view === 'photo') h = head('写真','home') + '<div class="body"><div class="grid">' + S.photos.map(p => '<button class="ph' + pc(p.id) + '" data-id="' + p.id + '"><div class="img" style="background:' + p.bg + '">' + p.e + '</div><p>' + esc(p.cap) + '<small>' + p.when + '</small></p></button>').join('') + '</div></div>';
+    if (S.view === 'cal') h = head('カレンダー','home') + '<div class="body">' + S.cal.map(c => '<button class="row' + pc(c.id) + '" data-id="' + c.id + '"><span><small>' + esc(c.d) + '</small><b>' + esc(c.t) + '</b></span></button>').join('') + '</div>';
+    if (S.view === 'pay') h = head('おさいふ','home') + '<div class="body">' + S.pay.map(p => '<button class="row' + pc(p.id) + '" data-id="' + p.id + '"><span><b>' + esc(p.shop) + '</b><small>' + p.d + '</small></span><span class="amt">¥' + p.amt.toLocaleString() + '</span></button>').join('') + '</div>';
+    if (S.view === 'web') h = head('検索履歴','home') + '<div class="body">' + S.web.map(q => '<button class="row' + pc(q.id) + '" data-id="' + q.id + '"><span>🔎 ' + esc(q.q) + '</span></button>').join('') + '</div>';
+  }
+  sc.innerHTML = h;
+}
+$('screen').addEventListener('click', e => {
+  if (!S || S.done || S.caught) return;
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k !== undefined) return key(b.dataset.k);
+  if (b.dataset.open) { S.view = b.dataset.open; return render(); }
+  if (b.dataset.thread !== undefined) { S.thread = +b.dataset.thread; S.view = 'thread'; return render(); }
+  if (b.dataset.id) togglePin(b.dataset.id);
+});
+function key(k){
+  if (k === '⌫') S.input = S.input.slice(0, -1); else if (S.input.length < 4) S.input += k;
+  if (S.input.length === 4) {
+    if (S.input === S.code) { S.view = 'home'; S.input = ''; return render(); }
+    S.wrong++; S.input = ''; S.left -= 8; hud(); $('phone').classList.remove('shake'); void $('phone').offsetWidth; $('phone').classList.add('shake');
+  }
+  render();
+}
+
+/* ---------- 結果 ---------- */
+function judge(v){
+  const ok = v === S.truth, keys = S.pins.filter(id => byId(id).key).length;
+  let title, note;
+  if (ok && keys >= 3) { title = '名探偵'; note = '証拠もそろえた、文句なしの推理。'; }
+  else if (ok) { title = '勘だけ名探偵'; note = '当たってはいる。証拠はほぼない。'; }
+  else if (v === 'affair') { title = '冤罪メーカー'; note = '早とちりで、家庭に事件を起こした。'; }
+  else if (S.truth === 'affair') { title = '見て見ぬふりの達人'; note = '気づかなかったのか、気づきたくなかったのか。'; }
+  else { title = '迷探偵'; note = '方向はちがうけれど、平和ではある。'; }
+  if (S.caught) { title = '現行犯の' + title; note = 'スマホを持ったまま見つかった。' + note; }
+  return { ok, keys, title, note, verdict: v, left: S.left, caught: S.caught, pins: S.pins.length, keysTotal: S.keysTotal, truth: S.truth };
+}
+let R = null;
+function finish(v){ R = judge(v); drawCard($('card'), R); $('epi').textContent = EPI[S.truth][v]; page('result'); $('result').scrollTop = 0; }
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function drawCard(cv, r){
+  const c = cv.getContext('2d'), w = cv.width, h = cv.height, F = '-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif', M = '"Yu Mincho","Hiragino Mincho ProN",serif';
+  const g = c.createLinearGradient(0,0,w,h); g.addColorStop(0,'#2b4a6f'); g.addColorStop(.6,'#12233a'); g.addColorStop(1,'#0b1522'); c.fillStyle = g; c.fillRect(0,0,w,h);
+  c.fillStyle = 'rgba(255,255,255,.9)'; c.textAlign = 'center';
+  c.font = '200 150px ' + F; c.fillText('21:50', w/2, 210);
+  c.font = '34px ' + M; c.fillText('風呂あがりまで、あと3分', w/2, 275);
+  const note = (y, hh, head, lines, big) => { c.fillStyle = 'rgba(255,255,255,.16)'; rr(c, 60, y, w-120, hh, 34); c.fill();
+    c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '28px ' + F; c.fillText(head, 100, y+56);
+    c.fillStyle = '#fff'; lines.forEach((t, i) => { c.font = (big && i === 0 ? '700 78px ' + M : '36px ' + F); const mw = c.measureText(t).width, max = w-200, yy = y + (big ? 150 : 112) + i*(big ? 66 : 52);
+      c.save(); c.translate(100, yy); if (mw > max) c.scale(max/mw, max/mw); c.fillText(t, 0, 0); c.restore(); }); };
+  note(330, 250, '🔍 判定', [r.title, r.note], true);
+  note(605, 190, '📋 調査結果', [(r.ok ? '推理: 的中' : '推理: はずれ') + '   証拠: ' + r.keys + '件が決定的', (r.caught ? '時間切れで見つかった' : '残り時間 ' + fmt(r.left)) + '   結論「' + VERDICTS[r.verdict][0] + '」']);
+  note(820, 140, '💬 真相は3パターン', ['あなたの夫は、何を隠してる？']);
+  c.textAlign = 'center'; c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '26px ' + F; c.fillText('#風呂あがりまであと3分', w/2, 1012);
+}
+function shareText(r){ return '【風呂あがりまで、あと3分】\n夫のスマホを調べた結果…\n判定:「' + r.title + '」\n' + (r.ok ? '推理的中' : '推理はずれ') + '・' + (r.caught ? '時間切れで見つかった' : '残り' + fmt(r.left)) + '\n真相は毎回変わるよ\n#風呂あがりまであと3分'; }
+
+$('startBtn').onclick = () => start();
+$('againBtn').onclick = () => { page('intro'); preview(); };
+$('backBtn').onclick = putBack;
+$('saveBtn').onclick = () => { const a = document.createElement('a'); a.download = 'furo-3pun.png'; a.href = $('card').toDataURL('image/png'); a.click(); };
+$('shareBtn').onclick = async () => {
+  const text = shareText(R), url = location.protocol.startsWith('http') ? location.href.split('?')[0] : '';
+  try { const blob = await new Promise(r => $('card').toBlob(r, 'image/png')); const file = new File([blob], 'furo-3pun.png', {type:'image/png'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({text, url, files:[file]}); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + (url ? '&url=' + encodeURIComponent(url) : ''), '_blank', 'noopener');
+};
+
+// 導入の「冷蔵庫のメモ」と本編のパスコードをそろえるため、日付だけ先に決めておく
+function preview(){ presetDate = pick(DATES); $('memoDate').textContent = presetDate[1]; }
+preview();
+
+// 開発用: 自分のPC上で ?debug を付けたときだけ有効
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.search.includes('debug')) {
+  window.__furo = { get S(){ return S; }, get R(){ return R; }, SC, EPI,
+    force(truth){ start(truth); return S.code; },
+    setLeft(n){ S.left = n; } };
+}
+})();
+</script>
+</body>
+</html>
